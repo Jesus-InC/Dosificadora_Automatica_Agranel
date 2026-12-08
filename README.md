@@ -4,16 +4,16 @@ Sistema de dosificación automática de productos a granel mediante control por 
 
 Este repositorio reúne el código del microcontrolador, la interfaz de supervisión, herramientas de calibración y análisis de señales, además de documentación y archivos de diseño del proyecto.
 
+## Objetivo
+
+Desarrollar un sistema capaz de dispensar una cantidad de producto establecida por el usuario, medir el peso durante el proceso y detener la salida al alcanzar el umbral configurado.
+
 ## Integrantes
 
 - Susann Baldiviezo
 - Florencia Frigerio
 - Jesús Ibarra
 - Giovanna Tarifa
-
-## Objetivo
-
-Desarrollar un sistema capaz de dispensar una cantidad de producto establecida por el usuario, medir el peso durante el proceso y detener la salida al alcanzar el umbral configurado.
 
 ## Funcionamiento general
 
