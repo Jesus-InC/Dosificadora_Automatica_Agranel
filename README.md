@@ -4,6 +4,13 @@ Sistema de dosificación automática de productos a granel mediante control por 
 
 Este repositorio reúne el código del microcontrolador, la interfaz de supervisión, herramientas de calibración y análisis de señales, además de documentación y archivos de diseño del proyecto.
 
+## Integrantes
+
+- Susann Baldiviezo
+- Florencia Frigerio
+- Jesús Ibarra
+- Giovanna Tarifa
+
 ## Objetivo
 
 Desarrollar un sistema capaz de dispensar una cantidad de producto establecida por el usuario, medir el peso durante el proceso y detener la salida al alcanzar el umbral configurado.
@@ -194,18 +201,3 @@ Entre los mensajes que el firmware envía se encuentran:
 | `PROGRESO:<valor>` | Peso leído durante el proceso de dispensación. |
 | `FINAL:<valor>` | Peso leído al finalizar. |
 | `TARE:OK` | Confirmación de una tara solicitada por comunicación serial. |
-
-## Consideraciones conocidas
-
-- El factor de calibración depende de la celda de carga, el montaje y el módulo HX711 utilizados; no debe asumirse que el valor incluido será adecuado para cualquier equipo.
-- El puerto serial debe coincidir con el asignado por el sistema operativo. Además, el Arduino, la interfaz web y el script de análisis no deben intentar utilizar simultáneamente el mismo puerto serial.
-- El servidor web contempla el mensaje `DISPENSADO:` para registrar automáticamente una operación en el historial y descontarla del total restante. Sin embargo, el firmware Arduino incluido no emite actualmente ese mensaje: transmite `FINAL:` al terminar. Por ello, el registro automático y el cálculo del total restante requieren completar esa integración.
-- El archivo `Dosificadora.yml` incluye las dependencias del servidor, pero no declara `matplotlib`, `numpy` ni `scipy`, requeridas por el script de análisis de señales.
-- Los archivos de diseño, diagramas y documentos sirven como referencia del desarrollo; verifica sus versiones y correspondencia con el montaje físico antes de fabricar o modificar componentes.
-
-## Integrantes
-
-- Susann Baldiviezo
-- Florencia Frigerio
-- Jesús Ibarra
-- Giovanna Tarifa
